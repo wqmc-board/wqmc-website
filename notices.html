@@ -73,6 +73,17 @@
       <h2>Works and visits</h2>
     </div>
     <div class="notices">
+      <article class="notice info lift-servicing-notice" id="lift-servicing-17-dec">
+        <p class="when">17 December<small>Lifts</small></p>
+        <div>
+          <h3>Lift servicing – Thursday 17 December 2026 (Swift House &amp; Soar House)</h3>
+          <p>Please be advised that Jackson Lifts will be attending on Thursday 17 December 2026 to carry out routine servicing of the lifts at Swift House and Soar House.</p>
+          <p>The lifts will be temporarily out of service while the work is being carried out. We kindly ask that you plan accordingly and allow extra time if you need to enter or leave the building during the servicing.</p>
+          <p>We apologise for any inconvenience this may cause and thank you for your patience and understanding.</p>
+          <p>Letters Block Management</p>
+          <p>Posted 15 December 2026</p>
+        </div>
+      </article>
       <article class="notice">
         <p class="when">19 November<small>From 9:30am</small></p>
         <div>
@@ -315,6 +326,22 @@
   information for leaseholders and residents and does not vary the terms of any lease.
   Nothing here is legal advice.</p>
 </div></footer>
+<script>
+(function () {
+  var parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  var got = {};
+  for (var i = 0; i < parts.length; i++) got[parts[i].type] = parts[i].value;
+  if ((got.year + '-' + got.month + '-' + got.day) >= '2026-12-18') {
+    var nodes = document.querySelectorAll('.lift-servicing-notice');
+    for (var j = 0; j < nodes.length; j++) nodes[j].hidden = true;
+  }
+})();
+</script>
 <script data-goatcounter="https://wqmc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -10,10 +10,13 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 .site-banner{background:var(--cream);border-bottom:1px solid #E2DCCB}
+.site-banner.amber{box-shadow:inset 4px 0 0 #C9A227}
+.site-banner.amber .label{color:#7A600E}
 .site-banner-in{display:flex;gap:1.35rem;align-items:flex-start;padding:1.5rem 0}
 .site-banner .mark{width:34px;height:auto;flex:none;margin-top:.2rem}
 .site-banner h2{font-size:var(--step-1);margin:.35rem 0 0}
 .site-banner p{color:var(--ink-soft);font-size:var(--step--1);margin-top:.55rem;max-width:48rem}
+.site-banner .posted{color:var(--muted)}
 @media(max-width:560px){.site-banner-in{flex-direction:column;gap:.9rem}}
 #changing{padding:clamp(2rem,4.5vw,3.25rem) 0}
 #changing .head{margin-bottom:1.5rem}
@@ -83,6 +86,21 @@
   </nav>
 </div></header>
 <main id="content" tabindex="-1">
+<aside class="site-banner amber lift-servicing-notice" aria-labelledby="lift-service-title">
+  <div class="shell site-banner-in">
+    <img class="mark" src="mark.svg" alt="" width="34" height="20">
+    <div>
+      <p class="label">Notice</p>
+      <h2 id="lift-service-title">Lift servicing – Thursday 17 December 2026 (Swift House &amp; Soar House)</h2>
+      <p>Please be advised that Jackson Lifts will be attending on Thursday 17 December 2026 to carry out routine servicing of the lifts at Swift House and Soar House.</p>
+      <p>The lifts will be temporarily out of service while the work is being carried out. We kindly ask that you plan accordingly and allow extra time if you need to enter or leave the building during the servicing.</p>
+      <p>We apologise for any inconvenience this may cause and thank you for your patience and understanding.</p>
+      <p>Letters Block Management</p>
+      <p class="posted">Posted 15 December 2026</p>
+      <p><a href="notices.html#lift-servicing-17-dec">Notice board</a></p>
+    </div>
+  </div>
+</aside>
 <aside class="site-banner" aria-labelledby="agent-change-title">
   <div class="shell site-banner-in">
     <img class="mark" src="mark.svg" alt="" width="34" height="20">
@@ -312,6 +330,22 @@
   information for leaseholders and residents and does not vary the terms of any lease.
   Nothing here is legal advice.</p>
 </div></footer>
+<script>
+(function () {
+  var parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  var got = {};
+  for (var i = 0; i < parts.length; i++) got[parts[i].type] = parts[i].value;
+  if ((got.year + '-' + got.month + '-' + got.day) >= '2026-12-18') {
+    var nodes = document.querySelectorAll('.lift-servicing-notice');
+    for (var j = 0; j < nodes.length; j++) nodes[j].hidden = true;
+  }
+})();
+</script>
 <script data-goatcounter="https://wqmc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
